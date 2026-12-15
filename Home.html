@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        img,
+        video{
+            max-width: 100%;
+            height: auto;
+        }
+        .cards{
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 20px;
+        }
+        @media (min-width: 768px) {
+            .cards{
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1200px) {
+            .cards{
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+    <title>鹹酥雞菜單</title>
+</head>
+<body>
+    <div class="cards">
+        <img src="./htYfFpt0_400x400.jpg" alt="鹹酥雞" >
+        <h1>HI</h1>
+    </div>
+</body>
+</html>
