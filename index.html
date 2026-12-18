@@ -19,7 +19,7 @@
         :root{
             color-scheme: light dark;
             --bg: #ffffff;
-            --text: #1a1a1a;
+            --text: #111827;
         }
 
         :root[data-theme="dark"]{
@@ -45,6 +45,12 @@
             gap: 20px;
         }
 
+        .container{
+            padding-top: 10px; 
+            padding-bottom: 10px;
+            padding-left: 0px; 
+            padding-right: 0px;
+        }
         @media(prefers-color-scheme: dark){
             :root:not([data-theme]){
                 color-scheme: dark;
@@ -66,6 +72,7 @@
 
         body{
             font-family: "Microsoft JhengHei", sans-serif;
+            transition: background 0.8s ease;
             background: var(--bg);
             color: var(--text);
         }
@@ -88,7 +95,7 @@
       <button type="button" class="btn btn-secondary">聯絡資訊</button>
     </div>
     <div class="col">
-      <button type="button" class="btn btn-dark" id="Lamp-toggle">關燈</button>
+      <button type="button" class="btn btn-secondary" id="Lamp-toggle">關燈</button>
     </div>
   </div>
 </div>
