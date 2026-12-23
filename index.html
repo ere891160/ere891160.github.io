@@ -14,6 +14,21 @@
                 document.documentElement.dataset.theme = saved;
             }
         })();
+
+        function ClickEvent(ImgOir, ImgAft, BtnID, eventDown, eventUp, eventLeave){
+            const bPost = document.getElementById(BtnID);
+
+            bPost.addEventListener(eventDown, () => {
+                bPost.src = ImgAft;
+            });
+
+            const restoreimage = () => {
+            bPost.src = ImgOir;
+            };
+
+            bPost.addEventListener(eventUp, restoreimage);
+            bPost.addEventListener(eventLeave, restoreimage);
+        }
     </script>
     <style>
         :root{
@@ -83,9 +98,11 @@
   <div class="row align-items-start">
     <div class="col d-flex gap-1">
       <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3 " aria-label="最新公告">
-        <img id="Post" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/post.jpeg" alt="最新公告" />
+        <img id="Post" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/post.png" alt="最新公告" />
       </button>
-      <button type="button" class="btn btn-secondary">最新菜單</button>
+      <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3 " aria-label="最新菜單">
+        <img id="Menu" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/menu_click.png" alt="最新菜單" />
+      </button>
       <button type="button" class="btn btn-secondary">推薦餐廳</button>
       <button type="button" class="btn btn-secondary">聯絡資訊</button>
       <button type="button" class="btn btn-secondary" id="Lamp-toggle">關燈</button>
@@ -107,18 +124,16 @@
             localStorage.setItem('Lamp', next);
             btn.textContent = next === 'dark' ? '開燈' : '關燈';
         });
-        
-        const bPost = document.getElementById('Post');
-        bPost.addEventListener('pointerdown', () => {
-            bPost.src =  "https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/post_click.jpeg";
-        });
 
-        const restoreimage = () => {
-          bPost.src = "https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/post.jpeg";  
-        };
+        //"公告"按鈕按下放開的事件
+        ClickEvent("https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/post.png", 
+                   "https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/post_click.png", 
+                   "Post", "pointerdown", "pointerup", "pointerleave");
 
-        bPost.addEventListener('pointerup', restoreimage);
-        bPost.addEventListener('pointerleave', restoreimage);
+        //"菜單"按鈕按下放開的事件
+        ClickEvent("https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/menu.png", 
+                   "https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/menu_click.png", 
+                   "Menu", "pointerdown", "pointerup", "pointerleave");
     </script>
 </body>
 </html>
