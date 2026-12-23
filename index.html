@@ -117,8 +117,9 @@
       <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3" aria-label="聯絡資訊">
         <img id="Phone" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/phone.png" alt="聯絡資訊" />
       </button>
-      <button type="button" class="btn btn-secondary"></button>
-      <button type="button" class="btn btn-secondary" id="Lamp-toggle">關燈</button>
+      <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3" aria-label="慨等">
+        <img id="Lamp-toggle" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/close.png" alt="慨等" />
+      </button>
     </div>
   </div>
 </div>
@@ -135,7 +136,8 @@
             const next = isDark ? 'light' : 'dark';
             root.dataset.theme = next;
             localStorage.setItem('Lamp', next);
-            btn.textContent = next === 'dark' ? '開燈' : '關燈';
+            btn.src = next === 'dark' ? 'https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/open.png' :
+                                        'https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/close.png';
 
             const ImgBg = document.querySelector('.ImgGroup');
             ImgBg.classList.toggle('fade-out');
