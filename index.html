@@ -66,6 +66,7 @@
             padding-left: 0px; 
             padding-right: 0px;
         }
+ 
         @media(prefers-color-scheme: dark){
             :root:not([data-theme]){
                 color-scheme: dark;
@@ -75,8 +76,18 @@
         }
 
         @media (max-width: 768px) {
+
             .cards{
                 grid-template-columns: repeat(2, 1fr);
+            }
+
+            .ImgGroup{
+            background-color: #ffffff;
+            transition: All 0.8s ease;
+            }
+
+            .ImgGroup.fade-out {
+                background-color: #dbc9d5;
             }
         }
         @media (min-width: 1200px) {
@@ -96,15 +107,17 @@
 <body>
 <div class="container-fluid px-0">
   <div class="row align-items-start">
-    <div class="col d-flex gap-1">
-      <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3 " aria-label="最新公告">
+    <div class="ImgGroup col d-flex gap-1">
+      <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3" aria-label="最新公告">
         <img id="Post" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/post.png" alt="最新公告" />
       </button>
-      <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3 " aria-label="最新菜單">
-        <img id="Menu" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/menu_click.png" alt="最新菜單" />
+      <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3" aria-label="最新菜單">
+        <img id="Menu" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/menu.png" alt="最新菜單" />
       </button>
-      <button type="button" class="btn btn-secondary">推薦餐廳</button>
-      <button type="button" class="btn btn-secondary">聯絡資訊</button>
+      <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3" aria-label="聯絡資訊">
+        <img id="Phone" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/phone.png" alt="聯絡資訊" />
+      </button>
+      <button type="button" class="btn btn-secondary"></button>
       <button type="button" class="btn btn-secondary" id="Lamp-toggle">關燈</button>
     </div>
   </div>
@@ -123,6 +136,9 @@
             root.dataset.theme = next;
             localStorage.setItem('Lamp', next);
             btn.textContent = next === 'dark' ? '開燈' : '關燈';
+
+            const ImgBg = document.querySelector('.ImgGroup');
+            ImgBg.classList.toggle('fade-out');
         });
 
         //"公告"按鈕按下放開的事件
@@ -134,6 +150,11 @@
         ClickEvent("https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/menu.png", 
                    "https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/menu_click.png", 
                    "Menu", "pointerdown", "pointerup", "pointerleave");
+
+        //"聯絡資訊"按鈕按下放開的事件
+        ClickEvent("https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/phone.png", 
+                   "https://raw.githubusercontent.com/ere891160/ere891160.github.io/main/Img/phone_click.png", 
+                   "Phone", "pointerdown", "pointerup", "pointerleave");
     </script>
 </body>
 </html>
