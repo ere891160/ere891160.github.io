@@ -59,7 +59,7 @@
             }
         }
 
-        @media (min-width: 768px) {
+        @media (max-width: 768px) {
             .cards{
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -69,7 +69,6 @@
                 grid-template-columns: repeat(3, 1fr);
             }
         }
-
         body{
             font-family: "Microsoft JhengHei", sans-serif;
             transition: background 0.8s ease;
@@ -80,21 +79,15 @@
     <title>古咕固鹹酥雞</title>
 </head>
 <body>
-<div class="container">
+<div class="container-fluid px-0">
   <div class="row align-items-start">
-    <div class="col">
-      <button type="button" class="btn btn-secondary">最新公告</button>
-    </div>
-    <div class="col">
+    <div class="col d-flex gap-1">
+      <button type="button" class="btn p-0 border-0 overflow-hidden rounded-3 " aria-label="最新公告">
+        <img id="Post" src="https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/post.jpeg" alt="最新公告" />
+      </button>
       <button type="button" class="btn btn-secondary">最新菜單</button>
-    </div>
-    <div class="col">
       <button type="button" class="btn btn-secondary">推薦餐廳</button>
-    </div>
-    <div class="col">
       <button type="button" class="btn btn-secondary">聯絡資訊</button>
-    </div>
-    <div class="col">
       <button type="button" class="btn btn-secondary" id="Lamp-toggle">關燈</button>
     </div>
   </div>
@@ -114,6 +107,18 @@
             localStorage.setItem('Lamp', next);
             btn.textContent = next === 'dark' ? '開燈' : '關燈';
         });
+        
+        const bPost = document.getElementById('Post');
+        bPost.addEventListener('pointerdown', () => {
+            bPost.src =  "https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/post_click.jpeg";
+        });
+
+        const restoreimage = () => {
+          bPost.src = "https://raw.githubusercontent.com/ere891160/ere891160.github.io/refs/heads/main/Img/post.jpeg";  
+        };
+
+        bPost.addEventListener('pointerup', restoreimage);
+        bPost.addEventListener('pointerleave', restoreimage);
     </script>
 </body>
 </html>
